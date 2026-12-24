@@ -1,7 +1,7 @@
 organization:
   name: "meridian-financial"  # placeholder label; shape inspired by a public reference for a
                                # large mutual-fund-owned financial services company, not modeling
-                               # a real company -- see 6.1-discover-org-structure Phase 1 item 1
+                               # a real company -- see discover-org-structure interview item 1
   cloud: aws
   regions: [us-east-1]
   environment_tiers: [dev, stg, prod]

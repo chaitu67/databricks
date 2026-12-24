@@ -1,5 +1,5 @@
 # Provisions one Unity Catalog volume inside an existing catalog/schema
-# (5.2-create-unity-catalog creates those). MANAGED volumes need nothing else --
+# (create-catalog creates those). MANAGED volumes need nothing else --
 # Databricks stores their files under the owning schema's managed storage
 # location automatically. EXTERNAL volumes need storage_location to already be
 # covered by a registered external location's storage credential; this module

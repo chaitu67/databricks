@@ -1,7 +1,7 @@
 # Organization patterns
 
 A "pattern" is a named, reusable Databricks-mapping *strategy* for turning an org model
-(`org-structure.yaml`, from `6.1-discover-org-structure`) into real Databricks/Terraform
+(`org-structure.yaml`, from `discover-org-structure`) into real Databricks/Terraform
 primitives — which workspace(s), which catalogs, which groups/grants. Multiple orgs can share the
 same pattern; a genuinely different org shape (different workspace strategy, different
 catalog/schema layout, different isolation requirements) gets its own new pattern instead of
@@ -23,8 +23,8 @@ a hyphen. Both always refer to the same pattern; only the spelling differs by co
 
 ## Adding a new pattern
 
-When `6.2-map-databricks-pattern` determines an org's needs don't fit any pattern listed above,
-invoke **`6.2.1-build-pattern-module`** to define and scaffold the next one (`02-pattern`,
+When `map-org-pattern` determines an org's needs don't fit any pattern listed above,
+invoke **`build-pattern-module`** to define and scaffold the next one (`02-pattern`,
 `03-pattern`, ...) — never bend an existing pattern's module to fit a shape it wasn't designed for,
 and never hand-write a new pattern's Terraform without going through that skill. It keeps every
 pattern's module, scaffold script, root wiring, and docs consistent with the conventions
@@ -57,5 +57,5 @@ modeled against it — `docs/organization/<N>-pattern/<org-slug>/` — containin
 `org-structure.yaml`, `databricks-mapping.md`, `deployment-plan.md`. Multiple orgs can share one
 pattern; each gets its own org-slug subfolder, never sharing a flat set of files with another org.
 `01-pattern/` currently holds three such instances, all genericized: `meridian-financial/`
-(planning-only, `6.1`–`6.3` complete), `northwind-financial/` (in progress, `6.1` complete), and
-`skyway-air/` (in progress, `6.1` complete).
+(planning-only, `discover-org-structure`–`plan-org-deployment` complete), `northwind-financial/` (in progress, `discover-org-structure` complete), and
+`skyway-air/` (in progress, `discover-org-structure` complete).

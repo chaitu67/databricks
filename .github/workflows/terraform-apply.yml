@@ -2,7 +2,7 @@
 # Environment -- if it has required reviewers configured (Settings >
 # Environments in this repo), the job pauses for manual approval before
 # running. Without that Environment protection set up, this runs unattended
-# on every merge -- see 4.4-create-workflows/SKILL.md before relying on this.
+# on every merge -- see create-cicd-workflows/SKILL.md before relying on this.
 # Always plans to a saved file first, then applies exactly that saved plan.
 name: Terraform Apply
 

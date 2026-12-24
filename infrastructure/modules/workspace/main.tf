@@ -1,7 +1,7 @@
 # Provisions one new Databricks-on-AWS workspace with a Databricks-managed
 # VPC (Databricks creates and manages the VPC inside this AWS account --
 # no pre-existing VPC/subnets required). Customer-managed VPC is not
-# implemented here; see the 5.1-create-workspace skill's SKILL.md if that's
+# implemented here; see the create-workspace skill's SKILL.md if that's
 # needed instead.
 #
 # Uses the databricks provider's own `databricks_aws_*` data sources to

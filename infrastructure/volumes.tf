@@ -1,7 +1,7 @@
 # One Unity Catalog volume per entry in var.volumes (see variables.tf) -- add a
 # new volume by adding an entry to the committed volumes.auto.tfvars, never by
 # editing this file or any CI workflow. Workspace-scoped (plain default
-# databricks provider), same as modules/catalog -- see 5.2-create-unity-catalog's
+# databricks provider), same as modules/catalog -- see create-catalog's
 # SKILL.md "Key difference" for the gotcha this implies about which workspace
 # these land in.
 #

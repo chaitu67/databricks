@@ -1,10 +1,10 @@
 variable "catalog_name" {
-  description = "Name of the Unity Catalog catalog this volume belongs to. Must already exist (created via 5.2-create-unity-catalog)."
+  description = "Name of the Unity Catalog catalog this volume belongs to. Must already exist (created via create-catalog)."
   type        = string
 }
 
 variable "schema_name" {
-  description = "Name of the schema within catalog_name this volume belongs to. Must already exist in that catalog's schemas list (also from 5.2-create-unity-catalog)."
+  description = "Name of the schema within catalog_name this volume belongs to. Must already exist in that catalog's schemas list (also from create-catalog)."
   type        = string
 }
 

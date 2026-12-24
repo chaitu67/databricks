@@ -55,5 +55,5 @@ treat the below as a snapshot, not a live inventory:
 
 - `security-scan.yml` runs Checkov on every PR (secrets, IaC misconfiguration), gated on a curated
   critical-check list.
-- This repo is public; see `accelerator`'s `0.2-security-audit` skill for the latest scored audit
+- This repo is public; see `accelerator`'s `audit-repo-security` skill for the latest scored audit
   of this repo's GitHub/IaC posture.

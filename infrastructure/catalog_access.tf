@@ -4,7 +4,7 @@
 # CI workflow. Split into two resources (catalog vs. schema) because databricks_grants
 # takes exactly one securable argument -- an entry sets exactly one of them via
 # `schema` being null or not. Workspace-scoped (plain default databricks provider),
-# same as modules/catalog -- see 5.2-create-unity-catalog's SKILL.md "Key difference"
+# same as modules/catalog -- see create-catalog's SKILL.md "Key difference"
 # for the gotcha this implies about which workspace these land in.
 resource "databricks_grants" "catalog" {
   for_each = { for k, v in var.catalog_grants : k => v if v.schema == null }

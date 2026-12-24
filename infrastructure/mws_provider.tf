@@ -5,13 +5,13 @@
 # already-existing workspace.
 #
 # Local use: an ACCOUNT ADMIN runs, in their own terminal or via the
-# 5.1-create-workspace skill's deploy.sh (which triggers this automatically):
+# create-workspace skill's deploy.sh (which triggers this automatically):
 #   databricks auth login --host https://accounts.cloud.databricks.com \
 #     --account-id <databricks_account_id> --profile ACCOUNT
 # This opens a browser for OAuth login and saves the result to the profile
 # named by databricks_account_profile below.
 #
-# CI use (GitHub Actions, via 04-github-cicd/4.3-configure-github-oidc): same
+# CI use (GitHub Actions, via configure-github-oidc): same
 # databricks_auth_type/databricks_client_id vars as the default provider in
 # providers.tf -- profile is left null under github-oidc so it doesn't try to
 # load a local ~/.databrickscfg profile that doesn't exist on a CI runner.
