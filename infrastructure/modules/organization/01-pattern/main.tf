@@ -9,7 +9,7 @@
 # module doesn't reimplement any of them, it composes them. A different pattern
 # (pattern2, pattern3, ...) gets its own sibling module under
 # infrastructure/modules/<pattern>/, scaffolded by
-# 6.2.1-build-pattern-module -- this module is 01-pattern's, not "the" module.
+# build-pattern-module -- this module is 01-pattern's, not "the" module.
 #
 # This unit's catalog-scoped `databricks` provider is SELF-CONTAINED (see
 # providers.tf) -- declared inside this module, not received from the caller via
@@ -25,7 +25,7 @@
 # var.workspace.host, a plain input -- not derived from module.workspace's own
 # outputs -- so Terraform can't infer "the workspace must exist and be RUNNING
 # before this" from the provider wiring alone. Stated explicitly here, same as
-# 5.2-create-unity-catalog's SKILL.md already requires by hand for the
+# create-catalog's SKILL.md already requires by hand for the
 # independent path.
 
 module "workspace" {

@@ -48,7 +48,7 @@ See [../patterns.md](../patterns.md) for the pattern registry this belongs to.
   a pure tfvars edit.
 - A brand-new unit's workspace and its catalogs can't land in the same PR/apply — the catalog's
   provider needs the workspace's real, Databricks-assigned URL, which isn't known until the
-  workspace is actually `RUNNING`. See `6.4-deploy-organization`'s "two-phase reality" section for
+  workspace is actually `RUNNING`. See `deploy-organization`'s "two-phase reality" section for
   how that's sequenced across two PRs.
 - A cross-unit grant requires hand-editing the target unit's own generated
   `pattern01_units_<unit_key>.tf` (adding an `extra_grants` entry) rather than a fully independent
@@ -56,7 +56,7 @@ See [../patterns.md](../patterns.md) for the pattern registry this belongs to.
   having one fewer root-level file to maintain per unit.
 - No volume support, no workspace-login/permission assignment for the groups it creates, no
   row/column masking (`abac` reserved, not built) — same gaps as the independent path's
-  `5.3`/`5.4`, not solved by this pattern either.
+  `manage-catalog-access`/`create-volume`, not solved by this pattern either.
 
 ## Status
 
@@ -77,9 +77,9 @@ Each org modeled against this pattern gets its own subfolder here
 `org-structure.yaml`/`databricks-mapping.md`/`deployment-plan.md`:
 
 - [meridian-financial/](meridian-financial/org-structure.yaml) — a genericized test org modeled
-  through `6.1`–`6.3`, planning-only, nothing deployed.
+  through `discover-org-structure`–`plan-org-deployment`, planning-only, nothing deployed.
 - [northwind-financial/](northwind-financial/org-structure.yaml) — a second genericized org,
-  currently at `6.1` (structure discovered; mapping/plan not yet generated).
+  currently at `discover-org-structure` (structure discovered; mapping/plan not yet generated).
 - [skyway-air/](skyway-air/org-structure.yaml) — a third genericized org (shape inspired by a
-  public airline reference, not modeling a real company), currently at `6.1` (structure discovered;
+  public airline reference, not modeling a real company), currently at `discover-org-structure` (structure discovered;
   mapping/plan not yet generated).

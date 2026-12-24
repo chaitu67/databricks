@@ -1,5 +1,5 @@
 terraform {
-  # >= 1.10.0 (raised from 1.5.0 by 4.2-setup-remote-backend) is required for
+  # >= 1.10.0 (raised from 1.5.0 by setup-remote-backend) is required for
   # the S3 backend's native `use_lockfile` state locking, used instead of a
   # DynamoDB lock table -- see infrastructure/backend.tf.
   required_version = ">= 1.10.0"

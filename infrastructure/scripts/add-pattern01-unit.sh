@@ -7,7 +7,7 @@
 # business unit/department x environment tier, one catalog per line of
 # business inside it. A different pattern gets its own sibling module/script
 # (infrastructure/modules/organization/02-pattern, add-pattern02-unit.sh, ...),
-# scaffolded by 6.2.1-build-pattern-module -- this script is "01-pattern"'s
+# scaffolded by build-pattern-module -- this script is "01-pattern"'s
 # only. (Terraform identifiers can't start with a digit or contain a hyphen,
 # hence "pattern01" in every identifier below rather than the literal
 # "01-pattern" folder name.)
@@ -37,7 +37,7 @@
 #      infrastructure/modules/organization/01-pattern's variables.tf for the
 #      exact shape. Leave workspace.host null and catalogs {} for a brand-new
 #      unit's first submission (host is only knowable once the workspace is
-#      actually created and RUNNING -- see 6.4-deploy-organization's
+#      actually created and RUNNING -- see deploy-organization's
 #      "two-phase reality"); fill both in on the catalogs follow-up.
 #   2. For a cross-unit grant targeting this unit's catalogs, hand-edit this
 #      unit's own generated pattern01_units_<unit_key>.tf to add an

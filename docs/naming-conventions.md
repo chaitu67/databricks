@@ -43,12 +43,12 @@ SQL identifiers.
 
 - `type` -- what kind of access-control construct this group is for. An **extensible enum**,
   designed up front for where this is headed, not just what exists today:
-  - `acl` -- **implemented today** (via `5.3-manage-catalog-access`). A group of human users,
+  - `acl` -- **implemented today** (via `manage-catalog-access`). A group of human users,
     granted object-level privileges (`databricks_grants`) on a catalog or schema.
   - `sp` -- **reserved, not yet implemented.** Same role vocabulary and grant mechanism as `acl`,
     but membership is service principals (jobs/pipelines/apps), not human users. Needs its own
-    module (a `databricks_service_principal` lookup instead of `5.3`'s `databricks_user` lookup)
-    -- don't force service-principal membership through `5.3`'s current `modules/group` as a
+    module (a `databricks_service_principal` lookup instead of `manage-catalog-access`'s `databricks_user` lookup)
+    -- don't force service-principal membership through `manage-catalog-access`'s current `modules/group` as a
     workaround; build the distinct module when this is actually needed.
   - `abac` -- **reserved, not yet implemented anywhere in this project.** Databricks
     attribute-based access control (tag-driven policies, e.g. row/column masking) is a distinct
@@ -114,7 +114,7 @@ destroy/recreate wherever the workspace already has anything in it worth keeping
 ```
 
 - No `env`/`domain` prefix, unlike catalogs/groups -- a volume already lives inside a specific
-  `catalog.schema` (via `5.4-create-volume`), which already carries that context. Repeating it in
+  `catalog.schema` (via `create-volume`), which already carries that context. Repeating it in
   the volume name itself would be redundant, not informative.
 - `purpose` -- what the volume is for (lowercase, starts with a letter): `raw_files`,
   `model_artifacts`, `landing_zone`.
@@ -129,12 +129,12 @@ Examples: `raw_files`, `model_artifacts`, `analytics_export_v2`.
 hyphens would force backtick-quoting every reference.
 
 This applies to the *effective* name -- the `name` field in a `volumes.auto.tfvars` entry, or the
-map key itself when `name` is omitted (see `5.4-create-volume`'s `SKILL.md`).
+map key itself when `name` is omitted (see `create-volume`'s `SKILL.md`).
 
 ## What this project actually enforces today
 
-`catalogs` (via `5.2-create-unity-catalog`), `groups` with `type = acl` (via
-`5.3-manage-catalog-access`), and `volumes` (via `5.4-create-volume`) all have real Terraform
+`catalogs` (via `create-catalog`), `groups` with `type = acl` (via
+`manage-catalog-access`), and `volumes` (via `create-volume`) all have real Terraform
 `validation` blocks. `sp` and `abac` are reserved vocabulary for when those capabilities get
 built -- referencing them here now avoids a naming-scheme rewrite later, without pretending either
 capability exists yet.

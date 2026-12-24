@@ -1,6 +1,6 @@
 # Provisions one account-level Databricks group and its members. Account-level
 # (not workspace-level) because Unity Catalog privilege grants (see the root
-# catalog_access.tf, in 5.3-manage-catalog-access) operate on account/metastore-level
+# catalog_access.tf, in manage-catalog-access) operate on account/metastore-level
 # principals -- the same reason modules/workspace looks up databricks_user by email
 # for its admin_emails assignment, rather than anything workspace-scoped.
 
