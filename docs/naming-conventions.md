@@ -91,6 +91,9 @@ Examples: `acl_prod_analytics_reader`, `acl_prod_sales_events_writer`, `sp_prod_
 
 Example: org `harbor-health`, unit `pharmacy`, tier `dev` -> `harbor_health_pharmacy_dev`.
 
+**DR standby workspaces** (from an org's `dr` block) append `_dr`: `<org>_<bu_or_dept_key>_<env>_dr`,
+e.g. `harbor_health_pharmacy_prod_dr`. Their `pattern01_units` key is `<bu_or_dept_key>_<env>_dr`.
+
 **Why underscores here despite the hyphen-elsewhere rule above:** a workspace's `display_name` is
 a human-readable label, not a SQL identifier or a DNS-facing value (the actual workspace URL is
 Databricks-auto-assigned, independent of this name -- see `modules/workspace/main.tf`), so the SQL
