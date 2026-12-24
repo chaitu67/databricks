@@ -20,7 +20,7 @@ org model and untouched. Every item below is new.
 
 ## Item 0 — blocking prerequisite (must land before any catalog beyond the first workspace)
 
-- [ ] **Extend `05-databricks-terraform-deployment`'s Terraform project with a
+- [ ] **Extend the platform skills' Terraform project with a
       provider-per-workspace pattern for catalogs** — a distinct, aliased `databricks` provider
       per workspace, plus catalog/schema/group/grant resource wiring against each alias. This is
       an engineering change to `05` itself, not a per-unit plan item. Until it lands, only one
