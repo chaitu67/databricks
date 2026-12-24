@@ -43,7 +43,7 @@ Source of truth is Terraform state (S3 backend, see `infrastructure/backend.tf`)
 treat the below as a snapshot, not a live inventory:
 
 - **Workspaces**: `workshop-workspace` (standalone), plus `pharmacy-dev` — the `pharmacy_dev` unit
-  under the `06-organization-setup` 01-pattern for the `harbor-health` org (see
+  under the accelerator organization skills' 01-pattern for the `harbor-health` org (see
   `docs/organization/01-pattern/harbor-health/`). A rename to `harbor_health_pharmacy_dev`, per the
   workspace naming convention below, is pending in an open PR as of this writing.
 - **Catalogs**: `analytics` (dev), with `acl_dev_analytics_reader/writer/owner` groups granted on

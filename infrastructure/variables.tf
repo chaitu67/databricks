@@ -30,7 +30,7 @@ variable "databricks_token" {
 }
 
 variable "databricks_auth_type" {
-  description = "Explicit Databricks provider auth type override. Set to \"github-oidc\" for GitHub Actions workload identity federation (paired with databricks_client_id below; no stored secret) — set via TF_VAR_databricks_auth_type in the GitHub Actions workflow, per the 04-github-cicd skill group. Leave null for local use, which falls back to databricks_profile (or databricks_host/databricks_token) exactly as before this variable existed."
+  description = "Explicit Databricks provider auth type override. Set to \"github-oidc\" for GitHub Actions workload identity federation (paired with databricks_client_id below; no stored secret) — set via TF_VAR_databricks_auth_type in the GitHub Actions workflow, per the accelerator's CI/CD skills (configure-github-oidc, create-cicd-workflows). Leave null for local use, which falls back to databricks_profile (or databricks_host/databricks_token) exactly as before this variable existed."
   type        = string
   default     = null
 }

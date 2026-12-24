@@ -6,7 +6,7 @@ Terraform `validation` block on the relevant variable in `infrastructure/variabl
 for `environment = "prod"` entries** -- `dev`/`stg` entries are never validated, so local
 experimentation is never blocked by this. This is real, automatic enforcement: it fires on
 `terraform plan`/`apply` for anyone editing the committed tfvars directly, not only when going
-through a `05-databricks-terraform-deployment` skill conversation.
+through a platform skill conversation (`create-catalog`, `manage-catalog-access`, ...).
 
 ## Environment tiers
 
@@ -80,7 +80,7 @@ Examples: `acl_prod_analytics_reader`, `acl_prod_sales_events_writer`, `sp_prod_
 <org>_<bu_or_dept_key>_<env>
 ```
 
-- Applies to workspaces created through the `06-organization-setup` 01-pattern (one workspace per
+- Applies to workspaces created through the accelerator organization skills' 01-pattern (one workspace per
   business unit/department x environment tier) -- `pattern01_units.auto.tfvars`'s `display_name`
   and `deployment_name`. Standalone workspaces created outside that pattern (e.g.
   `workshop-workspace`) aren't org/BU-scoped and don't follow this.
