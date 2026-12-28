@@ -13,6 +13,9 @@ groups = {
   }
   acl_dev_sales_writer = {
     environment = "dev"
+    # Standard-datasets CI (github-actions-databricks-standard-datasets-bundle): deploys and runs
+    # the sales loader job, which reads the landing volume and writes standard tables.
+    member_service_principals = ["02e3db1a-00b1-470b-9b78-3c203950cf8f"]
   }
   acl_dev_sales_owner = {
     environment   = "dev"
