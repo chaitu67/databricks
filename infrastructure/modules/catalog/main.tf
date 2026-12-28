@@ -1,9 +1,10 @@
 # Provisions one Unity Catalog catalog backed by external S3 storage (a dedicated
 # bucket + IAM role + storage credential + external location per catalog), plus its
-# schemas. Does NOT create or assign a metastore -- this account already has one
+# schemas. Does NOT create or assign a metastore -- most accounts already have one
 # auto-provisioned and auto-assigned to every workspace (Databricks manages this by
 # default for newer accounts); every UC resource below defaults to the workspace's
-# current metastore assignment when metastore_id is left unset.
+# current metastore assignment when metastore_id is left unset. If this account
+# doesn't have one yet, create/assign it first -- this module doesn't do that.
 #
 # Uses the databricks provider's own `databricks_aws_unity_catalog_*` data sources
 # to generate the IAM trust/permissions policies (the Unity-Catalog-specific
@@ -69,6 +70,13 @@ resource "databricks_storage_credential" "this" {
 resource "databricks_external_location" "this" {
   name            = "${var.name}-external-location"
   url             = "s3://${aws_s3_bucket.catalog_storage.bucket}/${var.name}"
+  credential_name = databricks_storage_credential.this.name
+}
+
+resource "databricks_external_location" "landing" {
+  count           = var.landing ? 1 : 0
+  name            = "${var.name}-landing"
+  url             = "s3://${aws_s3_bucket.catalog_storage.bucket}/landing"
   credential_name = databricks_storage_credential.this.name
 }
 

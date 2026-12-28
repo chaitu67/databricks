@@ -3,10 +3,18 @@
 # auto-loads this file locally and in CI: no TF_VAR_, no `gh variable set`, no workflow YAML
 # edit needed for a new catalog.
 #
-# All catalogs land in whichever workspace the default `databricks` provider currently
-# targets (see terraform.tfvars: databricks_profile = "WORKSHOP" -> workshop-workspace).
+# All catalogs land in whichever workspace the default `databricks` provider targets: in CI the
+# DATABRICKS_HOST repo variable, locally DATABRICKS_WORKSPACE_HOST in accelerator/.env.
 #
 # environment = "prod" entries have their key pattern-enforced (<env>_<domain>[_<subdomain>]) --
 # see docs/naming-conventions.md. "analytics" predates that convention and stays "dev" (not
 # enforced, not renamed) unless deliberately reclassified as prod later.
-catalogs = {}
+catalogs = {
+  "dev_sales" = {
+    environment = "dev"
+    comment     = "sales domain (dev): landing files and standard datasets"
+    bucket_name = "dev-sales-uc-storage-b5196752"
+    schemas     = ["landing", "standard"]
+    landing     = true
+  }
+}
