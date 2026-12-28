@@ -12,11 +12,15 @@ serverless_workspaces = {
     aws_region     = "us-east-1"
     pricing_tier   = "PREMIUM"
     admin_emails   = ["datagaiinc@gmail.com"]
+    # CI service principal (github-actions-databricks-terraform), dev environment.
+    admin_service_principals = ["4fb6bc25-87b8-4036-93cd-a2ce16f591ba"]
   }
   "org-bu2-us-east-1-dev" = {
     workspace_name = "org-bu2-us-east-1-dev"
     aws_region     = "us-east-1"
     pricing_tier   = "PREMIUM"
     admin_emails   = ["datagaiinc@gmail.com"]
+    # CI service principal (github-actions-databricks-terraform), dev environment.
+    admin_service_principals = ["4fb6bc25-87b8-4036-93cd-a2ce16f591ba"]
   }
 }
