@@ -42,12 +42,9 @@ catalogs, groups, and volumes are always just a tfvars entry.
 Source of truth is Terraform state (S3 backend, see `infrastructure/backend.tf`), not this file —
 treat the below as a snapshot, not a live inventory:
 
-- **Workspaces**: `workshop-workspace` (standalone), plus `pharmacy-dev` — the `pharmacy_dev` unit
-  under the accelerator organization skills' 01-pattern for the `harbor-health` org (see
-  `docs/organization/01-pattern/harbor-health/`). A rename to `harbor_health_pharmacy_dev`, per the
-  workspace naming convention below, is pending in an open PR as of this writing.
-- **Catalogs**: `analytics` (dev), with `acl_dev_analytics_reader/writer/owner` groups granted on
-  it.
+- **Workspaces**: two serverless workspaces, `org-bu1-us-east-1-dev` and `org-bu2-us-east-1-dev`
+  (`serverless_workspaces.auto.tfvars`). No classic workspaces and no 01-pattern units.
+- **Catalogs / groups / volumes**: none.
 - **Naming**: enforced for `prod`-tier catalogs/groups/volumes and for all 01-pattern workspaces —
   see [docs/naming-conventions.md](docs/naming-conventions.md).
 

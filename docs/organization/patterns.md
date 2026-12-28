@@ -56,6 +56,5 @@ Each pattern's own subfolder (`docs/organization/<N>-pattern/`) also holds one s
 modeled against it — `docs/organization/<N>-pattern/<org-slug>/` — containing that org's own
 `org-structure.yaml`, `databricks-mapping.md`, `deployment-plan.md`. Multiple orgs can share one
 pattern; each gets its own org-slug subfolder, never sharing a flat set of files with another org.
-`01-pattern/` currently holds three such instances, all genericized: `meridian-financial/`
-(planning-only, `discover-org-structure`–`plan-org-deployment` complete), `northwind-financial/` (in progress, `discover-org-structure` complete), and
-`skyway-air/` (in progress, `discover-org-structure` complete).
+Fictional worked examples are not kept here; they live in the accelerator repo under
+`docs/examples/organization/01-pattern/`.
