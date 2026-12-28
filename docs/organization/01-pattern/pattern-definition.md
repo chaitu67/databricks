@@ -76,10 +76,6 @@ Each org modeled against this pattern gets its own subfolder here
 (`docs/organization/01-pattern/<org-slug>/`), holding that org's own
 `org-structure.yaml`/`databricks-mapping.md`/`deployment-plan.md`:
 
-- [meridian-financial/](meridian-financial/org-structure.yaml) — a genericized test org modeled
-  through `discover-org-structure`–`plan-org-deployment`, planning-only, nothing deployed.
-- [northwind-financial/](northwind-financial/org-structure.yaml) — a second genericized org,
-  currently at `discover-org-structure` (structure discovered; mapping/plan not yet generated).
-- [skyway-air/](skyway-air/org-structure.yaml) — a third genericized org (shape inspired by a
-  public airline reference, not modeling a real company), currently at `discover-org-structure` (structure discovered;
-  mapping/plan not yet generated).
+Worked examples (fictional, genericized orgs) live in the accelerator repo, not here:
+`accelerator/docs/examples/organization/01-pattern/` (`meridian-financial/` is modeled through
+`plan-org-deployment`; `harbor-health/`, `northwind-financial/` and `skyway-air/` are partial).
