@@ -4,8 +4,18 @@
 # no workflow YAML edit needed for a new group.
 #
 # environment = "prod" entries have their key pattern-enforced
-# (acl_<env>_<domain>[_<subdomain>]_<role>) -- see docs/naming-conventions.md. These are
-# all "dev" (matching the analytics catalog's own environment = "dev"), so the naming
-# pattern isn't enforced here -- the acl_dev_analytics_<role> names are still used
-# voluntarily, for consistency with the convention.
-groups = {}
+# (acl_<env>_<domain>[_<subdomain>]_<role>) -- see docs/naming-conventions.md. Dev
+# entries aren't pattern-enforced, but follow the same convention voluntarily.
+groups = {
+  # dev_sales catalog (standard datasets pilot). Grants in catalog_access.auto.tfvars.
+  acl_dev_sales_reader = {
+    environment = "dev"
+  }
+  acl_dev_sales_writer = {
+    environment = "dev"
+  }
+  acl_dev_sales_owner = {
+    environment   = "dev"
+    member_emails = ["datagaiinc@gmail.com"]
+  }
+}
