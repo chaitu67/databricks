@@ -5,19 +5,19 @@ variable "aws_region" {
 }
 
 variable "aws_profile" {
-  description = "AWS CLI profile to authenticate with. Leave null to use the default credential chain."
+  description = "AWS CLI profile (local runs only). Set by the accelerator's deploy scripts from AWS_PROFILE in accelerator/.env via -var (empty for access-key auth = default credential chain); do not set it in a tfvars file. Null in CI (OIDC)."
   type        = string
   default     = null
 }
 
 variable "databricks_profile" {
-  description = "~/.databrickscfg profile for the default (non-account) Databricks provider. Populated by `databricks auth login` (OAuth) via the authenticate-databricks skill — the 'DEFAULT' profile is used unless a workspace host/token override below is set."
+  description = "Databricks CLI profile for the default (workspace) provider, local runs only. Set by the accelerator's deploy scripts from DATABRICKS_WORKSPACE_PROFILE in accelerator/.env via -var; do not set it in a tfvars file. Ignored under github-oidc."
   type        = string
   default     = "DEFAULT"
 }
 
 variable "databricks_host" {
-  description = "Databricks workspace URL, e.g. https://<workspace>.cloud.databricks.com. Only needed to override the profile above with explicit host+token (PAT) auth; leave null to use databricks_profile."
+  description = "Databricks workspace URL, e.g. https://<workspace>.cloud.databricks.com. Locally set from DATABRICKS_WORKSPACE_HOST in accelerator/.env via -var; in CI from the DATABRICKS_HOST repo variable."
   type        = string
   default     = null
 }

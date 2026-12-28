@@ -1,12 +1,12 @@
-aws_region      = "us-east-1"
-aws_profile     = "default"
-databricks_host = "https://<workspace>.cloud.databricks.com"
-# databricks_token is sensitive - set via TF_VAR_databricks_token env var
-# or a gitignored terraform.tfvars, never commit it.
-databricks_account_profile = "ACCOUNT"
+# Optional. Copy to terraform.tfvars (gitignored) only to override a non-auth default.
+aws_region = "us-east-1"
+
+# Auth is NOT configured here. Local runs take every profile, host and credential from the
+# accelerator repo's gitignored .env (its manage-auth skill), and the deploy scripts pass them as
+# -var flags, which override any value in this file. CI uses OIDC. So do not set aws_profile,
+# databricks_profile, databricks_account_profile, databricks_host or databricks_token here.
 
 # databricks_account_id and per-workspace config (name/region/bucket/tier) are NOT set here --
 # neither is secret, so they live in the committed account.auto.tfvars and
-# workspaces.auto.tfvars instead (auto-loaded by Terraform locally and in CI). See those
-# files directly for the actual values/shape; add a new workspace by adding a map entry to
-# workspaces.auto.tfvars, not by editing this file.
+# workspaces.auto.tfvars / serverless_workspaces.auto.tfvars instead (auto-loaded by Terraform
+# locally and in CI). Add a new workspace by adding a map entry there, not by editing this file.
