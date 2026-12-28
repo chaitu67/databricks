@@ -64,6 +64,7 @@ variable "serverless_workspaces" {
     pricing_tier             = optional(string, "PREMIUM")
     admin_emails             = optional(list(string), [])
     admin_service_principals = optional(list(string), [])
+    user_service_principals  = optional(list(string), [])
   }))
   default = {}
 }
