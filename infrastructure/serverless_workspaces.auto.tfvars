@@ -14,6 +14,8 @@ serverless_workspaces = {
     admin_emails   = ["datagaiinc@gmail.com"]
     # CI service principal (github-actions-databricks-terraform), dev environment.
     admin_service_principals = ["4fb6bc25-87b8-4036-93cd-a2ce16f591ba"]
+    # Standard-datasets CI (github-actions-databricks-standard-datasets-bundle): USER only.
+    user_service_principals = ["02e3db1a-00b1-470b-9b78-3c203950cf8f"]
   }
   "org-bu2-us-east-1-dev" = {
     workspace_name = "org-bu2-us-east-1-dev"
