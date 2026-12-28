@@ -13,4 +13,10 @@ serverless_workspaces = {
     pricing_tier   = "PREMIUM"
     admin_emails   = ["datagaiinc@gmail.com"]
   }
+  "org-bu2-us-east-1-dev" = {
+    workspace_name = "org-bu2-us-east-1-dev"
+    aws_region     = "us-east-1"
+    pricing_tier   = "PREMIUM"
+    admin_emails   = ["datagaiinc@gmail.com"]
+  }
 }
